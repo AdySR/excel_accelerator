@@ -1,0 +1,3 @@
+# No extra Python packages are needed: the scripts use only Python's standard library.
+# Requirements are: Windows, Python 3.8 or newer, and Microsoft Excel (desktop).
+# Microsoft Word is only needed to rebuild README.docx (md_to_docx.ps1).
