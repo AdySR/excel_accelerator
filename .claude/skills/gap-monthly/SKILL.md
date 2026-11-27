@@ -7,6 +7,7 @@ description: Run the monthly GAP Analysis (repair TAT summary) on a new Repaired
 
 Read `CLAUDE.md` and `README.md` in the project folder first. They hold the confirmed business rules.
 
+0. Quickest path: run `run.bat` (it does steps 2 and 4). Use the steps below when checking or debugging.
 1. Find the new raw report (`RepairedAlreadyReport*.xls`). Never modify it.
 2. Run `python -I gap_process.py "<report>" output\work` and read the printed check:
    - Month(s) found, jobs in scope, delayed, TAT achieve %.
@@ -16,4 +17,5 @@ Read `CLAUDE.md` and `README.md` in the project folder first. They hold the conf
 5. Read the Summary back via Excel COM and check that the bucket counts add up to the total delayed count.
 6. Tell the user the headline numbers. Say in chat (not in the workbook) that the reason split is an estimate from the learned rules.
 7. If the rules changed, update README.md, regenerate README.docx with `md_to_docx.ps1`, and update CLAUDE.md.
+
 

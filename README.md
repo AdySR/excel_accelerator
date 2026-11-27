@@ -234,16 +234,35 @@ Result for **Apr-26** (repairs completed in April 2026):
 
 ## 8. How to run it
 
-Uses only Python (already installed) and Excel. Nothing new is installed.
+### Run on a new PC (one-time setup)
+1. **Windows with Microsoft Excel (desktop)** installed. Excel builds the report. Word is only needed to rebuild the Word README.
+2. **Install Python 3** (version 3.8 or newer) from <https://www.python.org/downloads/>. In the installer, **tick "Add python.exe to PATH"**, then click *Install Now*.
+3. **No extra packages are needed.** The scripts use only what comes with Python, so `requirements.txt` is empty and `pip install` is not required.
+4. **Copy these files** into one folder on the new PC (for example `C:\GAP`):
+   `run.bat`, `gap_process.py`, `gap_reason_rules.py`, `gap_build_xlsx.ps1`, `gap_summary_pivot.ps1`.
+   Optional: `README.md` / `README.docx`, `md_to_docx.ps1`, `gap_learn_reasons.py`, `requirements.txt`.
 
-```powershell
-python gap_process.py "<raw report>.xls" output\work
-powershell -File gap_build_xlsx.ps1 output\work "output\GAP Analysis <MonYY>.xlsx"
+### Every month
+1. Put the new `RepairedAlreadyReport….xls` in that folder.
+2. **Double-click `run.bat`.** It picks the newest `RepairedAlreadyReport*.xls` in the folder. You can also drag any report file onto `run.bat`.
+3. Wait about a minute. The window shows the headline numbers, then `Done:` with the file name.
+4. The report is saved in the `output` folder as `GAP Analysis <Month><Year>.xlsx` (e.g. `GAP Analysis Apr26.xlsx`). An existing file is never overwritten. A second run makes `… (2).xlsx`.
+
+If a needed column is missing from the report, the window says which one (with the closest match it found) and stops. Nothing is written in that case.
+
+**Manual commands** (what `run.bat` does), from the folder in a Command Prompt:
+```
+python gap_process.py "RepairedAlreadyReport<number>.xls" output\work output
+powershell -NoProfile -ExecutionPolicy Bypass -File gap_build_xlsx.ps1 output\work "output\GAP Analysis Apr26.xlsx"
 ```
 The second step refuses to overwrite an existing file.
 
+**Tested:** I copied only the five files above plus the April report into an empty folder and ran `run.bat`. It used the standard Windows PowerShell 5.1 and produced the same report (6,950 jobs, 68.92%).
+
 | File | Purpose |
 |---|---|
+| `run.bat` | Double-click runner (both steps, picks the newest report, never overwrites). |
+| `requirements.txt` | States that no extra Python packages are needed. |
 | `gap_process.py` | Reads the raw report and adds the helper columns. All rules from section 3 are written here, with comments. |
 | `gap_build_xlsx.ps1` | Opens the result in Excel and adds the Summary sheet with formulas, then saves an .xlsx file. |
 | `gap_reason_rules.py` | The learned delay-reason rules (section 5), written out as plain yes/no questions. |

@@ -35,3 +35,4 @@ Goal: turn each month's raw "RepairedAlreadyReport<n>.xls" into the GAP Analysis
 - User (2026-11-27): the Excel output must look like a normal team report. No notes, "GUESS" markers, AI-style remarks or comments in the workbook. Caveats go in README only. Unknown Rep codes show "#N/A".
 - Columns are matched by heading (case/space-insensitive), never by position. gap_process.REQUIRED lists the needed ones; a missing one stops the run with a "similar:" hint. Verified with a shuffled-column copy.
 - README section 3a holds the Excel-style formula for every added column (A-W). Keep it in sync with gap_process.py, and regenerate the Word copy with md_to_docx.ps1.
+- run.bat = one-click runner (newest RepairedAlreadyReport*.xls or drag-and-drop; picks a free output name via gap_process.py's 3rd arg). Tested on Windows PowerShell 5.1 in a clean folder. Keep .ps1 files ASCII-only and pass absolute paths to Excel (relative paths resolve against Excel's folder).
